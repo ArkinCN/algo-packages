@@ -1,0 +1,34 @@
+name: time_domain_features
+version: 1.0.0
+domain: signal
+applies_to: [machine]
+description: 时域无量纲特征提取（RMS/峰值/峭度/峰值因子/脉冲因子/裕度因子；numpy+scipy 标准实现）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+  required: [values]
+output_schema:
+  type: object
+  properties:
+    rms: {type: number}
+    peak: {type: number}
+    kurtosis: {type: number}
+    crest_factor: {type: number}
+    impulse_factor: {type: number}
+    margin_factor: {type: number}
+    n: {type: integer}
+    reason: {type: string}
+  required: [n]
+env: python
+dependencies: [numpy, scipy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: ISO 13373 time-domain indicators
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

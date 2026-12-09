@@ -1,0 +1,34 @@
+name: operating_rate
+version: 1.0.0
+domain: rule
+applies_to: [process]
+description: 有界状态机时间聚合 + 加权比率 + operating_rate（冲压云端实测口径：running/idle/stopped/unknown）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    events: {type: array, description: '[{"state": "running", "duration_s": 60}, ...]'}
+  required: [events]
+output_schema:
+  type: object
+  properties:
+    durations_s: {type: object, description: 四状态累计时长}
+    total_s: {type: number}
+    effective_s: {type: number, description: 总时长 - unknown}
+    ratios: {type: object, description: 各状态占比}
+    operating_rate: {type: number, description: running / effective_s}
+    event_count: {type: integer}
+    status: {type: string, enum: [ok, insufficient_data]}
+    warnings: {type: array, items: {type: string}}
+  required: [durations_s, total_s, effective_s, ratios, operating_rate, status, warnings]
+env: python
+dependencies: [numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: 冲压云端 src/aggregation.py（有界状态机 + 加权比率 + operating_rate，2026-11-30 实测）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

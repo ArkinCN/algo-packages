@@ -1,0 +1,38 @@
+name: isolation_forest_anomaly
+version: 1.0.0
+domain: anomaly
+applies_to: [machine]
+description: IsolationForest 无监督异常检测（sklearn 标准实现；多特征输入）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    features:
+      type: array
+      items: {type: array, items: {type: number}}
+      description: 每行一个样本的特征向量
+  required: [features]
+output_schema:
+  type: object
+  properties:
+    anomaly_score: {type: number}
+    is_anomaly: {type: boolean}
+    reason: {type: string}
+  required: [is_anomaly, reason]
+env: python
+dependencies: [numpy, scikit-learn]
+status: published
+degradation:
+  monitor_field: anomaly_score
+  reference_dist: 训练期 anomaly_score 分布
+  method: ks
+  threshold: 0.05
+  retrain_trigger: manual
+aliases: [stable]
+lineage:
+  derived_from: sklearn.ensemble.IsolationForest
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

@@ -1,0 +1,36 @@
+name: template_match
+version: 1.0.0
+domain: vision
+applies_to: [workpiece]
+description: 模板匹配定位（ cv2.matchTemplate 多方法），OpenCV 标准算子封装，用于磁钢/装配位置偏移检测
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    image: {type: array, description: 二维灰度图像数组（H×W），搜索图}
+    template: {type: array, description: 二维灰度模板数组（h×w），须小于搜索图}
+    method: {type: string, default: TM_CCOEFF_NORMED, description: 匹配方法名（TM_CCOEFF_NORMED/TM_SQDIFF_NORMED 等）}
+    threshold: {type: number, default: 0.8, description: 匹配阈值（归一化方法 0-1）}
+    max_matches: {type: integer, default: 10, description: 最多返回匹配数}
+    min_distance: {type: integer, default: 5, description: 非极大抑制的最小像素距离}
+  required: [image, template]
+output_schema:
+  type: object
+  properties:
+    matches: {type: array, items: {type: object}, description: "匹配列表（bbox/score/top_left）"}
+    match_count: {type: integer}
+    best_score: {type: number}
+    status: {type: string, enum: [ok, invalid_input, template_too_large]}
+    warnings: {type: array, items: {type: string}}
+  required: [matches, match_count, status, warnings]
+env: python
+dependencies: [opencv-python, numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: 场景需求 FR-06（磁钢位置度）/ FR-09（磁钢位置异常）· OpenCV matchTemplate 标准算子
+  git_commit: null
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

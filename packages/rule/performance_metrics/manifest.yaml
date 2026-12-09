@@ -1,0 +1,46 @@
+name: performance_metrics
+version: 1.0.0
+domain: rule
+applies_to: [machine, process, workpiece]
+description: 预测性维护绩效评价——预警率/准确率/漏报率(GB/T 45507-2025 应用框架) + ROI 参数化。参考线非正文强制阈值。
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    labels:
+      type: array
+      items:
+        type: object
+        properties:
+          verdict: {type: string, enum: [true_fault, false_alarm, missed]}
+          was_warned: {type: boolean}
+      description: 已验证的诊断标签列表
+  required: [labels]
+output_schema:
+  type: object
+  properties:
+    warning_rate: {type: number, nullable: true}
+    accuracy: {type: number, nullable: true}
+    miss_rate: {type: number, nullable: true}
+    roi: {type: number, nullable: true}
+    level: {type: object}
+    counts: {type: object}
+  required: [warning_rate, accuracy, miss_rate, level]
+env: python
+dependencies: []
+params:
+  economics:
+    avoided_loss: 0.0
+    maintenance_saving: 0.0
+    investment: 0.0
+    note: 演示假设值，接入 MES/财务后替换
+status: published
+degradation: null
+aliases: [stable]
+lineage:
+  derived_from: GB/T 45507-2025 绩效评价方法 + GB/T 43555-2023 算法测评方法（误报率/召回率）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

@@ -1,0 +1,43 @@
+name: drift_detection
+version: 1.0.0
+domain: anomaly
+applies_to: [machine, process]
+description: 算法漂移检测——KS 检验 / PSI（scipy 封装），超阈值输出 needs_retrain 标记，不引 MLOps 平台。
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    reference: {type: array, items: {type: number}, description: 基线分布样本}
+    current: {type: array, items: {type: number}, description: 当前分布样本}
+  required: [reference, current]
+output_schema:
+  type: object
+  properties:
+    statistic: {type: number, nullable: true}
+    threshold: {type: number, nullable: true}
+    needs_retrain: {type: boolean}
+    method: {type: string}
+    detail: {type: object}
+    reason: {type: string}
+  required: [needs_retrain]
+env: python
+dependencies: [scipy, numpy]
+params:
+  method: ks
+  alpha: 0.05
+  threshold: 0.2
+status: published
+degradation:
+  monitor_field: HI 分布
+  reference_dist: 近 60 点 HI 基线
+  method: ks
+  threshold: 0.05
+  retrain_trigger: manual
+aliases: [stable]
+lineage:
+  derived_from: scipy.stats.ks_2samp + 群体稳定性指数(PSI)通用统计方法
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

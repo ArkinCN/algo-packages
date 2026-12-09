@@ -1,0 +1,33 @@
+name: health_indicator
+version: 1.0.0
+domain: feature
+applies_to: [machine]
+description: 多特征融合健康指标 HI 0–100（ISO 13374 HA 阶段；min-max 归一化加权）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    rms_mm_s: {type: number}
+    kurtosis: {type: number}
+    crest_factor: {type: number}
+    envelope_bpfo_ratio: {type: number, nullable: true}
+  required: [rms_mm_s]
+output_schema:
+  type: object
+  properties:
+    hi: {type: number, description: 0-100 健康度}
+    level: {type: string, enum: [healthy, warning, critical]}
+    contributions: {type: object}
+    reason: {type: string}
+  required: [hi, level]
+env: python
+dependencies: []
+status: published
+aliases: [stable]
+lineage:
+  derived_from: min-max normalized weighted fusion (ISO 13374 HA)
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

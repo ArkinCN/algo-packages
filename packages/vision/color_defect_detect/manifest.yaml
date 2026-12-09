@@ -1,0 +1,37 @@
+name: color_defect_detect
+version: 1.0.0
+domain: vision
+applies_to: [workpiece]
+description: 颜色异常区域检测（HSV 色彩空间阈值 + 连通域），OpenCV 标准算子封装，用于锈蚀/污渍/绝缘破损
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    image: {type: array, description: 三维彩色图像数组（H×W×3，BGR 顺序）}
+    hue_range: {type: array, items: {type: integer}, default: [0, 30], description: "Hue 范围 [min,max]（OpenCV 0-179）"}
+    sat_min: {type: integer, default: 60, description: 最低饱和度}
+    val_min: {type: integer, default: 40, description: 最低明度}
+    min_area: {type: integer, default: 10, description: 最小连通域面积}
+    morph_kernel: {type: integer, default: 3, description: 形态学开运算核（去噪，奇数）}
+    max_regions: {type: integer, default: 50, description: 最多返回区域数}
+  required: [image]
+output_schema:
+  type: object
+  properties:
+    regions: {type: array, items: {type: object}, description: "颜色异常区域（bbox/area/centroid）"}
+    region_count: {type: integer}
+    total_area: {type: integer}
+    status: {type: string, enum: [ok, invalid_input]}
+    warnings: {type: array, items: {type: string}}
+  required: [regions, region_count, total_area, status, warnings]
+env: python
+dependencies: [opencv-python, numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: 场景需求 FR-09（锈蚀/污渍/绝缘破损缺陷检测）· OpenCV cvtColor(BGR2HSV)/inRange/morphologyEx
+  git_commit: null
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

@@ -1,0 +1,31 @@
+name: midpoint_crossing
+version: 1.0.0
+domain: signal
+applies_to: [machine]
+description: 中点电平穿越检测（OmniTest 实测口径：(max+min)/2 为阈值，检上升/下降穿越）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}, description: 一维采样序列}
+    level: {type: number, description: 可选阈值；None 时自动取中点电平}
+  required: [values]
+output_schema:
+  type: object
+  properties:
+    midpoint_level: {type: number}
+    crossings: {type: array, items: {type: integer}}
+    crossing_count: {type: integer}
+    warnings: {type: array, items: {type: string}}
+  required: [midpoint_level, crossings, crossing_count, warnings]
+env: python
+dependencies: [numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: OmniTest hardware/py/scope_capture.py（2026-11-30 源码实测）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

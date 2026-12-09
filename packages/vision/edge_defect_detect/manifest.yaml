@@ -1,0 +1,36 @@
+name: edge_defect_detect
+version: 1.0.0
+domain: vision
+applies_to: [workpiece]
+description: 边缘纹理缺陷检测（Canny + 形态学 + 连通域），OpenCV 标准算子封装，输出缺陷候选框与面积
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    image: {type: array, description: 二维灰度图像数组（H×W），建议先经 image_preprocess}
+    low_threshold: {type: number, default: 50, description: Canny 低阈值}
+    high_threshold: {type: number, default: 150, description: Canny 高阈值}
+    morph_kernel: {type: integer, default: 3, description: 形态学闭运算核大小（奇数）}
+    min_area: {type: integer, default: 4, description: 最小连通域面积，小于则过滤为噪声}
+    max_defects: {type: integer, default: 100, description: 最多返回缺陷数（按面积降序）}
+  required: [image]
+output_schema:
+  type: object
+  properties:
+    defects: {type: array, items: {type: object}, description: "缺陷候选列表（bbox/area/contour_area/bbox_area/centroid）；area=max(contour_area,bbox_area) 以覆盖细划痕"}
+    defect_count: {type: integer}
+    total_area: {type: integer}
+    status: {type: string, enum: [ok, invalid_input]}
+    warnings: {type: array, items: {type: string}}
+  required: [defects, defect_count, total_area, status, warnings]
+env: python
+dependencies: [opencv-python, numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: 场景需求 FR-09/FR-10（划痕/磕碰/缺口缺陷检测与定位）· OpenCV Canny/morphologyEx/findContours
+  git_commit: null
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

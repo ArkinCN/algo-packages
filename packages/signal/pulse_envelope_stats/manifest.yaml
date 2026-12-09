@@ -1,0 +1,36 @@
+name: pulse_envelope_stats
+version: 1.0.0
+domain: signal
+applies_to: [machine]
+description: 脉冲包络合并 + 间隔中位数（OmniTest 转速脉冲链实测：合并抖动脉冲后取稳健间隔）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+    fs: {type: number, description: 采样率 Hz}
+    level: {type: number, description: 可选判定电平，默认中点}
+    merge_ratio: {type: number, default: 0.5, description: 间隔小于中位数该比例视为抖动}
+  required: [values, fs]
+output_schema:
+  type: object
+  properties:
+    onsets: {type: array, items: {type: integer}}
+    intervals_samples: {type: array, items: {type: integer}}
+    median_interval_samples: {type: integer}
+    pulse_rate_hz: {type: number}
+    merged_count: {type: integer}
+    status: {type: string, enum: [ok, insufficient_data, insufficient_pulses, invalid_fs]}
+    warnings: {type: array, items: {type: string}}
+  required: [onsets, intervals_samples, pulse_rate_hz, merged_count, status, warnings]
+env: python
+dependencies: [numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: OmniTest hardware/py/scope_capture.py（脉冲包络合并 + 间隔中位数，2026-11-30 实测）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

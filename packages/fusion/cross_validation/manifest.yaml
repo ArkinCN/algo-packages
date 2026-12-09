@@ -1,0 +1,38 @@
+name: cross_validation
+version: 1.0.0
+domain: fusion
+applies_to: [machine]
+description: 规则化根因追溯——多模态交叉验证，输出倾向性判断与证据充分度，非自治 Agent，不下绝对结论。
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    vibration_abnormal: {type: boolean}
+    current_spike_ratio: {type: number, nullable: true}
+    temperature_rise_c: {type: number, nullable: true}
+    material_change: {type: boolean}
+  required: [vibration_abnormal]
+output_schema:
+  type: object
+  properties:
+    tendency: {type: string, enum: [bearing_fault_suspected, load_change_suspected, no_vibration_anomaly, insufficient_evidence]}
+    confidence: {type: number}
+    evidence_sufficiency: {type: string, enum: [sufficient, insufficient]}
+    evidence: {type: array}
+    reason: {type: string}
+  required: [tendency, confidence, evidence_sufficiency, evidence]
+env: python
+dependencies: []
+params:
+  current_spike_threshold: 0.3
+  temperature_rise_threshold: 5.0
+status: published
+degradation: null
+aliases: [stable]
+lineage:
+  derived_from: ACDS 多模态对齐 + 排除法规则（用户 12-04 需求，非自治 Agent）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

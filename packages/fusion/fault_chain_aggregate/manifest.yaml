@@ -1,0 +1,39 @@
+name: fault_chain_aggregate
+version: 1.0.0
+domain: fusion
+applies_to: [machine, process, workpiece]
+description: 故障链 scores 聚合（冲压边缘端实测口径：chain_code + scores；链内公式材料未给，默认 max 最严重决定）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    items: {type: array, description: '[{"chain_code": "C1", "scores": [30,80]}, ...]'}
+    formula: {type: string, enum: [max, mean], default: max}
+  required: [items]
+output_schema:
+  type: object
+  properties:
+    chains: {type: array, description: 每条链聚合结果，按分数降序}
+    chain_count: {type: integer}
+    worst_chain: {type: object}
+    formula: {type: string}
+    status: {type: string, enum: [ok, insufficient_data, invalid_formula]}
+    warnings: {type: array, items: {type: string}}
+  required: [chains, chain_count, status, warnings]
+env: python
+dependencies: [numpy]
+status: published
+aliases: [stable]
+degradation:
+  monitor_field: chain_score_dist
+  reference_dist: 近 30 日故障链分数分布
+  method: ks
+  threshold: 0.05
+  retrain_trigger: manual
+lineage:
+  derived_from: 冲压边缘端 PHM（云端契约 production/monitoring.py：chain_code/scores，2026-11-30 接口实测）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

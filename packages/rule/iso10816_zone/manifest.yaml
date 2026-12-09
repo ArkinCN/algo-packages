@@ -1,0 +1,30 @@
+name: iso10816_zone
+version: 1.0.0
+domain: rule
+applies_to: [machine]
+description: ISO 10816-3 振动速度 RMS 区域判定 A/B/C/D（标准阈值，非拍脑袋）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    rms_mm_s: {type: number}
+  required: [rms_mm_s]
+output_schema:
+  type: object
+  properties:
+    zone: {type: string, enum: [A, B, C, D]}
+    severity: {type: string, enum: [info, warning, critical]}
+    recommendation: {type: string}
+    thresholds: {type: object}
+  required: [zone, severity, recommendation]
+env: python
+dependencies: []
+status: published
+aliases: [stable]
+lineage:
+  derived_from: ISO 10816-3 machine group I (<=15kW rigid)
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

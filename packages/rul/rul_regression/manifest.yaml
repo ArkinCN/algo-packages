@@ -1,0 +1,40 @@
+name: rul_regression
+version: 1.0.0
+domain: rul
+applies_to: [machine]
+description: 基于 HI 退化趋势的剩余寿命 RUL 回归（线性/指数；scipy 标准实现，含 95% 置信区间）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    hi_series: {type: array, items: {type: number}, description: 健康指标时序（按时间先后）}
+    timestamps: {type: array, items: {type: number}, description: 对应时间（小时或任意等间隔单位）}
+    threshold: {type: number, description: HI 失效阈值，默认 40}
+    model: {type: string, enum: [linear, exponential], description: 退化模型}
+  required: [hi_series]
+output_schema:
+  type: object
+  properties:
+    rul: {type: number, nullable: true}
+    unit: {type: string}
+    confidence_interval: {type: array, items: {type: number}, nullable: true}
+    model: {type: string}
+    reason: {type: string}
+  required: [model, reason]
+env: python
+dependencies: [numpy, scipy]
+status: published
+degradation:
+  monitor_field: rul
+  reference_dist: 训练期 RUL 残差分布
+  method: ks
+  threshold: 0.05
+  retrain_trigger: manual
+aliases: [stable]
+lineage:
+  derived_from: scipy.stats.linregress + prediction interval
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

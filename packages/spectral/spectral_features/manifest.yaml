@@ -1,0 +1,33 @@
+name: spectral_features
+version: 1.0.0
+domain: spectral
+applies_to: [machine]
+description: 频域特征与包络解调（FFT/PSD/谱重心/包络谱 BPFO 峰检测；scipy.signal 标准实现）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+    fs: {type: number, description: 采样率 Hz}
+    bpfo: {type: number, description: 外圈故障特征频率 Hz（可选，用于包络峰检测）}
+  required: [values, fs]
+output_schema:
+  type: object
+  properties:
+    fft_peaks: {type: array, items: {type: object}}
+    psd_centroid: {type: number}
+    band_energy: {type: object}
+    envelope_bpfo_ratio: {type: number, nullable: true}
+    reason: {type: string}
+  required: [reason]
+env: python
+dependencies: [numpy, scipy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: scipy.signal.welch + hilbert envelope
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

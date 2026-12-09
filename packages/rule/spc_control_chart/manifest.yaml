@@ -1,0 +1,36 @@
+name: spc_control_chart
+version: 1.0.0
+domain: rule
+applies_to: [process]
+description: SPC 控制图（I-MR / X-bar，3σ Shewhart 控制限；只判越界，标注未实现 8 条判异准则）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+    chart: {type: string, enum: [i-mr, xbar], default: i-mr}
+    subgroup_size: {type: integer, default: 0, description: xbar 子组大小}
+  required: [values]
+output_schema:
+  type: object
+  properties:
+    center_line: {type: number}
+    ucl: {type: number}
+    lcl: {type: number}
+    out_of_control_indices: {type: array, items: {type: integer}}
+    in_control: {type: boolean}
+    chart: {type: string}
+    status: {type: string, enum: [ok, invalid_chart, insufficient_data, insufficient_subgroups]}
+    warnings: {type: array, items: {type: string}}
+  required: [center_line, ucl, lcl, out_of_control_indices, in_control, chart, status, warnings]
+env: python
+dependencies: [numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: T2 工业常用算法 F 类（阈值规则）· Shewhart 3σ 控制图标准做法
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

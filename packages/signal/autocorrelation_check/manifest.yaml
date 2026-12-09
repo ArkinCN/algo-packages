@@ -1,0 +1,34 @@
+name: autocorrelation_check
+version: 1.0.0
+domain: signal
+applies_to: [machine]
+description: 自相关周期性校验（OmniTest 实测口径：宽松阈值 0.5 / 严格阈值 0.8）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+    lag: {type: integer, minimum: 1}
+    loose_threshold: {type: number, default: 0.5}
+    strict_threshold: {type: number, default: 0.8}
+  required: [values, lag]
+output_schema:
+  type: object
+  properties:
+    coefficient: {type: number}
+    loose_pass: {type: boolean}
+    strict_pass: {type: boolean}
+    status: {type: string, enum: [ok, insufficient_data, invalid_input]}
+    warnings: {type: array, items: {type: string}}
+  required: [coefficient, loose_pass, strict_pass, status, warnings]
+env: python
+dependencies: [numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: OmniTest hardware/py/scope_capture.py（自相关校验 ≥0.5 / ≥0.8，2026-11-30 实测）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

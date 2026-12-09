@@ -1,0 +1,257 @@
+apiVersion: acds.algo/v1
+version: '1.0'
+packages:
+- id: drift_detection@1.0.0
+  name: drift_detection
+  version: 1.0.0
+  domain: anomaly
+  status: published
+  path: anomaly/drift_detection
+  applies_to:
+  - machine
+  - process
+- id: isolation_forest_anomaly@1.0.0
+  name: isolation_forest_anomaly
+  version: 1.0.0
+  domain: anomaly
+  status: published
+  path: anomaly/isolation_forest_anomaly
+  applies_to:
+  - machine
+- id: one_class_svm@1.0.0
+  name: one_class_svm
+  version: 1.0.0
+  domain: anomaly
+  status: published
+  path: anomaly/one_class_svm
+  applies_to:
+  - machine
+  - process
+  - workpiece
+- id: health_indicator@1.0.0
+  name: health_indicator
+  version: 1.0.0
+  domain: feature
+  status: published
+  path: feature/health_indicator
+  applies_to:
+  - machine
+- id: pca_reduction@1.0.0
+  name: pca_reduction
+  version: 1.0.0
+  domain: feature
+  status: published
+  path: feature/pca_reduction
+  applies_to:
+  - machine
+  - process
+  - workpiece
+- id: robust_mad_baseline@1.0.0
+  name: robust_mad_baseline
+  version: 1.0.0
+  domain: feature
+  status: published
+  path: feature/robust_mad_baseline
+  applies_to:
+  - machine
+- id: cross_validation@1.0.0
+  name: cross_validation
+  version: 1.0.0
+  domain: fusion
+  status: published
+  path: fusion/cross_validation
+  applies_to:
+  - machine
+- id: fault_chain_aggregate@1.0.0
+  name: fault_chain_aggregate
+  version: 1.0.0
+  domain: fusion
+  status: published
+  path: fusion/fault_chain_aggregate
+  applies_to:
+  - machine
+  - process
+  - workpiece
+- id: health_score_map@1.0.0
+  name: health_score_map
+  version: 1.0.0
+  domain: fusion
+  status: published
+  path: fusion/health_score_map
+  applies_to:
+  - machine
+  - workpiece
+- id: bandpass_filter@1.0.0
+  name: bandpass_filter
+  version: 1.0.0
+  domain: preprocess
+  status: published
+  path: preprocess/bandpass_filter
+  applies_to:
+  - machine
+- id: outlier_removal@1.0.0
+  name: outlier_removal
+  version: 1.0.0
+  domain: preprocess
+  status: published
+  path: preprocess/outlier_removal
+  applies_to:
+  - machine
+  - process
+  - workpiece
+- id: rul_regression@1.0.0
+  name: rul_regression
+  version: 1.0.0
+  domain: rul
+  status: published
+  path: rul/rul_regression
+  applies_to:
+  - machine
+- id: iso10816_zone@1.0.0
+  name: iso10816_zone
+  version: 1.0.0
+  domain: rule
+  status: published
+  path: rule/iso10816_zone
+  applies_to:
+  - machine
+- id: operating_rate@1.0.0
+  name: operating_rate
+  version: 1.0.0
+  domain: rule
+  status: published
+  path: rule/operating_rate
+  applies_to:
+  - process
+- id: performance_metrics@1.0.0
+  name: performance_metrics
+  version: 1.0.0
+  domain: rule
+  status: published
+  path: rule/performance_metrics
+  applies_to:
+  - machine
+  - process
+  - workpiece
+- id: spc_control_chart@1.0.0
+  name: spc_control_chart
+  version: 1.0.0
+  domain: rule
+  status: published
+  path: rule/spc_control_chart
+  applies_to:
+  - process
+- id: autocorrelation_check@1.0.0
+  name: autocorrelation_check
+  version: 1.0.0
+  domain: signal
+  status: published
+  path: signal/autocorrelation_check
+  applies_to:
+  - machine
+- id: dip_ratio_check@1.0.0
+  name: dip_ratio_check
+  version: 1.0.0
+  domain: signal
+  status: published
+  path: signal/dip_ratio_check
+  applies_to:
+  - machine
+- id: envelope_downsample@1.0.0
+  name: envelope_downsample
+  version: 1.0.0
+  domain: signal
+  status: published
+  path: signal/envelope_downsample
+  applies_to:
+  - machine
+  - process
+- id: midpoint_crossing@1.0.0
+  name: midpoint_crossing
+  version: 1.0.0
+  domain: signal
+  status: published
+  path: signal/midpoint_crossing
+  applies_to:
+  - machine
+- id: period_consistency@1.0.0
+  name: period_consistency
+  version: 1.0.0
+  domain: signal
+  status: published
+  path: signal/period_consistency
+  applies_to:
+  - machine
+- id: pulse_envelope_stats@1.0.0
+  name: pulse_envelope_stats
+  version: 1.0.0
+  domain: signal
+  status: published
+  path: signal/pulse_envelope_stats
+  applies_to:
+  - machine
+- id: time_domain_features@1.0.0
+  name: time_domain_features
+  version: 1.0.0
+  domain: signal
+  status: published
+  path: signal/time_domain_features
+  applies_to:
+  - machine
+- id: band_energy_ratio@1.0.0
+  name: band_energy_ratio
+  version: 1.0.0
+  domain: spectral
+  status: published
+  path: spectral/band_energy_ratio
+  applies_to:
+  - machine
+- id: spectral_features@1.0.0
+  name: spectral_features
+  version: 1.0.0
+  domain: spectral
+  status: published
+  path: spectral/spectral_features
+  applies_to:
+  - machine
+- id: stft_spectrum@1.0.0
+  name: stft_spectrum
+  version: 1.0.0
+  domain: spectral
+  status: published
+  path: spectral/stft_spectrum
+  applies_to:
+  - machine
+  - process
+- id: color_defect_detect@1.0.0
+  name: color_defect_detect
+  version: 1.0.0
+  domain: vision
+  status: published
+  path: vision/color_defect_detect
+  applies_to:
+  - workpiece
+- id: edge_defect_detect@1.0.0
+  name: edge_defect_detect
+  version: 1.0.0
+  domain: vision
+  status: published
+  path: vision/edge_defect_detect
+  applies_to:
+  - workpiece
+- id: image_preprocess@1.0.0
+  name: image_preprocess
+  version: 1.0.0
+  domain: vision
+  status: published
+  path: vision/image_preprocess
+  applies_to:
+  - workpiece
+- id: template_match@1.0.0
+  name: template_match
+  version: 1.0.0
+  domain: vision
+  status: published
+  path: vision/template_match
+  applies_to:
+  - workpiece

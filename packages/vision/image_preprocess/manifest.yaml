@@ -1,0 +1,39 @@
+name: image_preprocess
+version: 1.0.0
+domain: vision
+applies_to: [workpiece]
+description: 2D 图像预处理（灰度/高斯去噪/CLAHE 光照归一化/尺寸归一化），OpenCV 标准算子封装
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    image: {type: array, description: 二维灰度/彩色图像数组（H×W 或 H×W×3）}
+    grayscale: {type: boolean, default: true, description: 是否转灰度}
+    denoise: {type: boolean, default: true, description: 是否高斯去噪}
+    kernel_size: {type: integer, default: 3, description: 高斯核（须为奇数）}
+    clahe: {type: boolean, default: true, description: 是否 CLAHE 对比度受限自适应直方图均衡}
+    clip_limit: {type: number, default: 2.0, description: CLAHE 裁剪限幅}
+    tile_size: {type: integer, default: 8, description: CLAHE 网格大小}
+    target_size: {type: array, items: {type: integer}, description: "可选目标尺寸 [w, h]"}
+  required: [image]
+output_schema:
+  type: object
+  properties:
+    image: {type: array, description: 预处理后图像二维数组}
+    shape: {type: array, items: {type: integer}}
+    grayscale: {type: boolean}
+    steps: {type: array, items: {type: string}, description: 实际执行的步骤}
+    status: {type: string, enum: [ok, invalid_input]}
+    warnings: {type: array, items: {type: string}}
+  required: [image, shape, steps, status, warnings]
+env: python
+dependencies: [opencv-python, numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: 场景需求 FR-02/FR-09（2D 图像采集与缺陷检测）· OpenCV 标准算子（cvtColor/GaussianBlur/createCLAHE）
+  git_commit: null
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

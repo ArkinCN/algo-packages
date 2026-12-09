@@ -1,0 +1,33 @@
+name: bandpass_filter
+version: 1.0.0
+domain: preprocess
+applies_to: [machine]
+description: Butterworth 带通滤波 + 去均值（ISO 13374 DM 阶段；scipy.signal 标准实现）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+    fs: {type: number, description: 采样率 Hz}
+    low: {type: number, description: 低截止 Hz}
+    high: {type: number, description: 高截止 Hz}
+  required: [values, fs]
+output_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+    removed_mean: {type: number}
+    n: {type: integer}
+    reason: {type: string}
+  required: [values, n]
+env: python
+dependencies: [numpy, scipy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: scipy.signal.butter + sosfiltfilt
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

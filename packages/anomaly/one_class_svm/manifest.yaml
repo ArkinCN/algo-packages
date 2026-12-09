@@ -1,0 +1,45 @@
+name: one_class_svm
+version: 1.0.0
+domain: anomaly
+applies_to: [machine, process, workpiece]
+description: One-Class SVM 异常检测（sklearn 封装；只用正常样本，默认标准化，标注 nu 含义与有监督边界）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    normal_samples: {type: array, description: "正常样本矩阵 [样本 × 特征]"}
+    test_samples: {type: array, description: 待判样本；null 回判训练集}
+    nu: {type: number, default: 0.05, description: 异常比例上界}
+    standardize: {type: boolean, default: true}
+  required: [normal_samples]
+output_schema:
+  type: object
+  properties:
+    predictions: {type: array, items: {type: integer}, description: 1=正常，-1=异常}
+    scores: {type: array, items: {type: number}, description: decision_function，越大越正常}
+    anomaly_indices: {type: array, items: {type: integer}}
+    anomaly_rate: {type: number}
+    train_size: {type: integer}
+    test_size: {type: integer}
+    nu: {type: number}
+    standardized: {type: boolean}
+    status: {type: string, enum: [ok, invalid_input, insufficient_data, contains_nan, dim_mismatch]}
+    warnings: {type: array, items: {type: string}}
+  required: [predictions, scores, anomaly_indices, status, warnings]
+env: python
+dependencies: [numpy, scikit-learn]
+status: published
+aliases: [stable]
+degradation:
+  monitor_field: anomaly_rate
+  reference_dist: 近 30 日异常率基线
+  method: ks
+  threshold: 0.05
+  retrain_trigger: manual
+lineage:
+  derived_from: T2 工业常用算法 G 类（异常检测）· sklearn.svm.OneClassSVM 封装
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

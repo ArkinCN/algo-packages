@@ -1,0 +1,37 @@
+name: pca_reduction
+version: 1.0.0
+domain: feature
+applies_to: [machine, process, workpiece]
+description: 主成分分析降维（sklearn PCA；默认标准化，标注线性降维局限与方差解释率）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    features: {type: array, description: "二维特征矩阵 [样本 × 特征]"}
+    n_components: {type: integer, description: 目标主成分数，null 保留全部}
+    standardize: {type: boolean, default: true}
+  required: [features]
+output_schema:
+  type: object
+  properties:
+    components: {type: array, description: 主成分得分（样本 × 主成分）}
+    explained_variance_ratio: {type: array, items: {type: number}}
+    cumulative_variance_ratio: {type: array, items: {type: number}}
+    n_components: {type: integer}
+    n_samples: {type: integer}
+    n_features: {type: integer}
+    standardized: {type: boolean}
+    status: {type: string, enum: [ok, invalid_input, insufficient_data, contains_nan]}
+    warnings: {type: array, items: {type: string}}
+  required: [components, explained_variance_ratio, n_components, status, warnings]
+env: python
+dependencies: [numpy, scikit-learn]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: T2 工业常用算法 E 类（特征工程）· sklearn.decomposition.PCA 封装
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}

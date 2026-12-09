@@ -1,0 +1,43 @@
+name: outlier_removal
+version: 1.0.0
+domain: preprocess
+applies_to: [machine, process, workpiece]
+description: 异常值剔除（3σ / IQR 双方法；统计标准做法，标注各自适用面与局限）
+maturity: stable
+usage_count: 0
+input_schema:
+  type: object
+  properties:
+    values: {type: array, items: {type: number}}
+    method: {type: string, enum: [3sigma, iqr], default: 3sigma}
+    k: {type: number, description: 阈值倍数（3sigma 默认 3.0，iqr 默认 1.5）}
+    return_clean: {type: boolean, default: true}
+    iterative: {type: boolean, default: false, description: 迭代剔除（反复 3σ，防极端值拉大 std）}
+    max_iter: {type: integer, default: 5}
+  required: [values]
+output_schema:
+  type: object
+  properties:
+    outlier_indices: {type: array, items: {type: integer}}
+    outlier_count: {type: integer}
+    lower_bound: {type: number}
+    upper_bound: {type: number}
+    clean_values: {type: array, items: {type: number}}
+    clean_count: {type: integer}
+    method: {type: string}
+    k: {type: number}
+    iterative: {type: boolean}
+    rounds: {type: integer}
+    status: {type: string, enum: [ok, invalid_method, insufficient_data]}
+    warnings: {type: array, items: {type: string}}
+  required: [outlier_indices, outlier_count, lower_bound, upper_bound, method, status, warnings]
+env: python
+dependencies: [numpy]
+status: published
+aliases: [stable]
+lineage:
+  derived_from: T2 工业常用算法 A 类（预处理）· 统计标准做法（3σ / Tukey IQR）
+  git_commit: 6068f3cd4f5f5d08f8da568ee2238e7398c3cb59
+  dataset_ref: null
+owner: ACDS standard maintainer
+review: {reviewer: null, reviewed_at: null}
