@@ -1,5 +1,6 @@
 name: envelope_downsample
 version: 1.0.0
+entry: "run.py:run"
 domain: signal
 applies_to: [machine, process]
 description: min-max 包络降采样（地铁实测口径：保极值显示用，明确标注不参与指标计算）

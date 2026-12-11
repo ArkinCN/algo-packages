@@ -1,5 +1,6 @@
 name: autocorrelation_check
 version: 1.0.0
+entry: "run.py:run"
 domain: signal
 applies_to: [machine]
 description: 自相关周期性校验（OmniTest 实测口径：宽松阈值 0.5 / 严格阈值 0.8）

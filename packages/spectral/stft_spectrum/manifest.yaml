@@ -1,5 +1,6 @@
 name: stft_spectrum
 version: 1.0.0
+entry: "run.py:run"
 domain: spectral
 applies_to: [machine, process]
 description: 短时傅里叶变换（地铁 DSP 实测口径：hann 窗 256/128/256，scaling=spectrum 幅值谱）

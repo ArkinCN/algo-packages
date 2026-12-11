@@ -1,5 +1,6 @@
 name: cross_validation
 version: 1.0.0
+entry: "run.py:run"
 domain: fusion
 applies_to: [machine]
 description: 规则化根因追溯——多模态交叉验证，输出倾向性判断与证据充分度，非自治 Agent，不下绝对结论。

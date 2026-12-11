@@ -1,5 +1,6 @@
 name: spc_control_chart
 version: 1.0.0
+entry: "run.py:run"
 domain: rule
 applies_to: [process]
 description: SPC 控制图（I-MR / X-bar，3σ Shewhart 控制限；只判越界，标注未实现 8 条判异准则）

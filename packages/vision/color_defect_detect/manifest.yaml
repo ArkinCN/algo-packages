@@ -1,5 +1,6 @@
 name: color_defect_detect
 version: 1.0.0
+entry: "run.py:run"
 domain: vision
 applies_to: [workpiece]
 description: 颜色异常区域检测（HSV 色彩空间阈值 + 连通域），OpenCV 标准算子封装，用于锈蚀/污渍/绝缘破损

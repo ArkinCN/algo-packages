@@ -1,5 +1,6 @@
 name: robust_mad_baseline
 version: 1.0.0
+entry: "run.py:run"
 domain: feature
 applies_to: [machine]
 description: 稳健统计基线（OmniTest 实测口径：中位数 + 1.4826×MAD，用于脉冲/转速离群判定）

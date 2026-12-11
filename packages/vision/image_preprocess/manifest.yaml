@@ -1,5 +1,6 @@
 name: image_preprocess
 version: 1.0.0
+entry: "run.py:run"
 domain: vision
 applies_to: [workpiece]
 description: 2D 图像预处理（灰度/高斯去噪/CLAHE 光照归一化/尺寸归一化），OpenCV 标准算子封装

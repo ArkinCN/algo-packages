@@ -1,5 +1,6 @@
 name: iso10816_zone
 version: 1.0.0
+entry: "run.py:run"
 domain: rule
 applies_to: [machine]
 description: ISO 10816-3 振动速度 RMS 区域判定 A/B/C/D（标准阈值，非拍脑袋）

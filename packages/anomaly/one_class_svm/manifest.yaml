@@ -1,5 +1,6 @@
 name: one_class_svm
 version: 1.0.0
+entry: "run.py:run"
 domain: anomaly
 applies_to: [machine, process, workpiece]
 description: One-Class SVM 异常检测（sklearn 封装；只用正常样本，默认标准化，标注 nu 含义与有监督边界）

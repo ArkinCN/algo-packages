@@ -1,5 +1,6 @@
 name: spectral_features
 version: 1.0.0
+entry: "run.py:run"
 domain: spectral
 applies_to: [machine]
 description: 频域特征与包络解调（FFT/PSD/谱重心/包络谱 BPFO 峰检测；scipy.signal 标准实现）

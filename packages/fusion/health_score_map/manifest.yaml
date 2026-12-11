@@ -1,5 +1,6 @@
 name: health_score_map
 version: 1.0.0
+entry: "run.py:run"
 domain: fusion
 applies_to: [machine, workpiece]
 description: health_score 映射与告警判定（冲压边缘端实测：0–100 分，≤60 触发告警）

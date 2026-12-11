@@ -1,5 +1,6 @@
 name: period_consistency
 version: 1.0.0
+entry: "run.py:run"
 domain: signal
 applies_to: [machine]
 description: 周期一致性 / 频率 / 占空比（OmniTest 实测口径：周期一致性 ±20%，频率由周期中位数取倒数）

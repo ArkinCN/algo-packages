@@ -1,5 +1,6 @@
 name: health_indicator
 version: 1.0.0
+entry: "run.py:run"
 domain: feature
 applies_to: [machine]
 description: 多特征融合健康指标 HI 0–100（ISO 13374 HA 阶段；min-max 归一化加权）

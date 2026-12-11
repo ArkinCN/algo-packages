@@ -14,6 +14,18 @@ packages/           # 算法包（按能力域）
   ...
 ```
 
+## 入口契约（2026-12-11 起强制）
+
+每个包 `manifest.yaml` 必须显式声明入口，不允许靠"约定 run.py 里的 run()"猜测：
+
+```yaml
+entry: "run.py:run"   # 文件路径:函数名
+```
+
+- 适配器 `call_algo.py` 只按 `entry` 加载；缺 entry / 函数不存在 / 越出包目录 / 非 Python 入口 → 明确报错；
+- 实例运行时（`backend/app/algorithm_runtime.py`）同样按 entry 加载，不再写死 `run.py`；
+- 元 Schema：`ACDS/core/schemas/algorithm-manifest.schema.json`（entry 为 Required）。
+
 ## 使用
 
 ```bash

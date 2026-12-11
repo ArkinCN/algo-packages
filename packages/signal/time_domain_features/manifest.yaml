@@ -1,5 +1,6 @@
 name: time_domain_features
 version: 1.0.0
+entry: "run.py:run"
 domain: signal
 applies_to: [machine]
 description: 时域无量纲特征提取（RMS/峰值/峭度/峰值因子/脉冲因子/裕度因子；numpy+scipy 标准实现）

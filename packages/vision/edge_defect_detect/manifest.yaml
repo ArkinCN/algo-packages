@@ -1,5 +1,6 @@
 name: edge_defect_detect
 version: 1.0.0
+entry: "run.py:run"
 domain: vision
 applies_to: [workpiece]
 description: 边缘纹理缺陷检测（Canny + 形态学 + 连通域），OpenCV 标准算子封装，输出缺陷候选框与面积

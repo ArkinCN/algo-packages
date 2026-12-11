@@ -1,5 +1,6 @@
 name: pulse_envelope_stats
 version: 1.0.0
+entry: "run.py:run"
 domain: signal
 applies_to: [machine]
 description: 脉冲包络合并 + 间隔中位数（OmniTest 转速脉冲链实测：合并抖动脉冲后取稳健间隔）

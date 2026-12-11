@@ -1,5 +1,6 @@
 name: operating_rate
 version: 1.0.0
+entry: "run.py:run"
 domain: rule
 applies_to: [process]
 description: 有界状态机时间聚合 + 加权比率 + operating_rate（冲压云端实测口径：running/idle/stopped/unknown）

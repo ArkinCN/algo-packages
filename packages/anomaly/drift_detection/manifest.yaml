@@ -1,5 +1,6 @@
 name: drift_detection
 version: 1.0.0
+entry: "run.py:run"
 domain: anomaly
 applies_to: [machine, process]
 description: 算法漂移检测——KS 检验 / PSI（scipy 封装），超阈值输出 needs_retrain 标记，不引 MLOps 平台。

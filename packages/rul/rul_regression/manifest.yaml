@@ -1,5 +1,6 @@
 name: rul_regression
 version: 1.0.0
+entry: "run.py:run"
 domain: rul
 applies_to: [machine]
 description: 基于 HI 退化趋势的剩余寿命 RUL 回归（线性/指数；scipy 标准实现，含 95% 置信区间）

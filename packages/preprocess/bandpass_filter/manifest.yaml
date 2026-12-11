@@ -1,5 +1,6 @@
 name: bandpass_filter
 version: 1.0.0
+entry: "run.py:run"
 domain: preprocess
 applies_to: [machine]
 description: Butterworth 带通滤波 + 去均值（ISO 13374 DM 阶段；scipy.signal 标准实现）

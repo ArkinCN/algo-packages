@@ -1,5 +1,6 @@
 name: fault_chain_aggregate
 version: 1.0.0
+entry: "run.py:run"
 domain: fusion
 applies_to: [machine, process, workpiece]
 description: 故障链 scores 聚合（冲压边缘端实测口径：chain_code + scores；链内公式材料未给，默认 max 最严重决定）

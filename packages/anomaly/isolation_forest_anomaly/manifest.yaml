@@ -1,5 +1,6 @@
 name: isolation_forest_anomaly
 version: 1.0.0
+entry: "run.py:run"
 domain: anomaly
 applies_to: [machine]
 description: IsolationForest 无监督异常检测（sklearn 标准实现；多特征输入）

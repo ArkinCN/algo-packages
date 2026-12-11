@@ -1,5 +1,6 @@
 name: outlier_removal
 version: 1.0.0
+entry: "run.py:run"
 domain: preprocess
 applies_to: [machine, process, workpiece]
 description: 异常值剔除（3σ / IQR 双方法；统计标准做法，标注各自适用面与局限）

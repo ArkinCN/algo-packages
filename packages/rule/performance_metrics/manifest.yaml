@@ -1,5 +1,6 @@
 name: performance_metrics
 version: 1.0.0
+entry: "run.py:run"
 domain: rule
 applies_to: [machine, process, workpiece]
 description: 预测性维护绩效评价——预警率/准确率/漏报率(GB/T 45507-2025 应用框架) + ROI 参数化。参考线非正文强制阈值。

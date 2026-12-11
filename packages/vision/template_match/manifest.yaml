@@ -1,5 +1,6 @@
 name: template_match
 version: 1.0.0
+entry: "run.py:run"
 domain: vision
 applies_to: [workpiece]
 description: 模板匹配定位（ cv2.matchTemplate 多方法），OpenCV 标准算子封装，用于磁钢/装配位置偏移检测

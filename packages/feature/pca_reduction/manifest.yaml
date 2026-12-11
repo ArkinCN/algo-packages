@@ -1,5 +1,6 @@
 name: pca_reduction
 version: 1.0.0
+entry: "run.py:run"
 domain: feature
 applies_to: [machine, process, workpiece]
 description: 主成分分析降维（sklearn PCA；默认标准化，标注线性降维局限与方差解释率）
