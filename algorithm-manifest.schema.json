@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://acds.local/schemas/algorithm-manifest.schema.json",
+  "title": "ACDS Algorithm Package Manifest",
+  "description": "算法包 manifest.yaml 的元契约（v1.2）。entry 为强制字段，接受三形态。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "name", "version", "domain", "applies_to", "description", "maturity",
+    "entry", "input_schema", "output_schema", "env", "dependencies",
+    "status", "lineage", "owner", "review"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "包名，必须等于目录名"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "语义化版本"
+    },
+    "domain": {
+      "enum": ["preprocess", "signal", "spectral", "timefreq", "feature", "rule",
+               "anomaly", "classify", "rul", "vision", "fusion", "text"]
+    },
+    "applies_to": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"enum": ["machine", "process", "workpiece"]}
+    },
+    "description": {"type": "string", "minLength": 1},
+    "maturity": {"enum": ["experimental", "stable", "deprecated"]},
+    "usage_count": {"type": "integer", "minimum": 0},
+    "entry": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9_./-]+\\.py:[A-Za-z_][A-Za-z0-9_]*|https?://[^ ]+|exec:.+)$",
+      "description": "三形态：run.py:run（启用）；http(s)://（预留，未启用）；exec:（预留，未启用）"
+    },
+    "input_schema": {
+      "type": "object",
+      "required": ["type", "properties"],
+      "properties": {"type": {"const": "object"}}
+    },
+    "output_schema": {
+      "type": "object",
+      "required": ["type", "properties"],
+      "properties": {"type": {"const": "object"}}
+    },
+    "env": {"type": "string"},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["draft", "testing", "published", "needs_retrain", "offline"]},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "degradation": {"type": ["object", "null"]},
+    "lineage": {
+      "type": "object",
+      "required": ["derived_from"],
+      "properties": {"derived_from": {"type": "string", "minLength": 1}}
+    },
+    "owner": {"type": "string", "minLength": 1},
+    "review": {"type": "object"}
+  }
+}

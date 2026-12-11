@@ -28,12 +28,12 @@ entry: "exec:python runner.py"      # ③ 子进程隔离调用（已预留，�
   形态 ②③ 报 `AlgoEntryNotEnabled`（当前版本未启用，不是架构不支持）；
 - **调用前强制按 `manifest.input_schema` 校验入参**，不合法抛 `AlgoSignatureError` 并中止，绝不返回 None 当结果；
 - 实例运行时（`backend/app/algorithm_runtime.py`）同样按 entry 加载，不再写死 `run.py`；
-- 元 Schema：`ACDS/core/schemas/algorithm-manifest.schema.json`（entry 为 Required）。
+- 元 Schema：仓库根 `algorithm-manifest.schema.json`（ACDS 侧副本 `ACDS/core/schemas/`；entry 为 Required）。
 
 ## 使用
 
 ```bash
-git clone -b v1.0 --depth 1 https://github.com/ArkinCN/algo-packages.git
+git clone -b v1.2.1 --depth 1 https://github.com/ArkinCN/algo-packages.git
 ```
 
 ACDS 会优先使用本地 `ACDS-algo-packages/`，找不到时按 `catalog/algorithm-source.yaml` 的 `repo/tag` 拉取；仍失败则要求在对话中上传 zip。
