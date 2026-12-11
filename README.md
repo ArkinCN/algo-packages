@@ -19,10 +19,14 @@ packages/           # 算法包（按能力域）
 每个包 `manifest.yaml` 必须显式声明入口，不允许靠"约定 run.py 里的 run()"猜测：
 
 ```yaml
-entry: "run.py:run"   # 文件路径:函数名
+entry: "run.py:run"                 # ① 文件:函数（当前启用）
+entry: "http://127.0.0.1:9100/run"  # ② 远程隔离调用（已预留，当前未启用）
+entry: "exec:python runner.py"      # ③ 子进程隔离调用（已预留，当前未启用）
 ```
 
-- 适配器 `call_algo.py` 只按 `entry` 加载；缺 entry / 函数不存在 / 越出包目录 / 非 Python 入口 → 明确报错；
+- 适配器 `call_algo.py` 只按 `entry` 加载；缺 entry / 函数不存在 / 越出包目录 → 明确报错；
+  形态 ②③ 报 `AlgoEntryNotEnabled`（当前版本未启用，不是架构不支持）；
+- **调用前强制按 `manifest.input_schema` 校验入参**，不合法抛 `AlgoSignatureError` 并中止，绝不返回 None 当结果；
 - 实例运行时（`backend/app/algorithm_runtime.py`）同样按 entry 加载，不再写死 `run.py`；
 - 元 Schema：`ACDS/core/schemas/algorithm-manifest.schema.json`（entry 为 Required）。
 
